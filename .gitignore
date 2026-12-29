@@ -1,0 +1,10 @@
+node_modules
+dist
+Payload
+*.ipa
+*.apk
+planner-web-*.zip
+chave/
+meus-dados*.json
+planner-20*.json
+.DS_Store

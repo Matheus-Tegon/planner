@@ -1,0 +1,117 @@
+name: Gerar arquivos da release
+# Publique uma release com tag vX.Y.Z e os arquivos aparecem nela em alguns minutos.
+# "Run workflow" gera tudo só para teste, sem publicar.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run: { shell: bash }
+jobs:
+  versao:
+    runs-on: ubuntu-latest
+    env: { TZ: America/Sao_Paulo }
+    outputs:
+      numero: ${{ steps.v.outputs.numero }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - id: v
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          V="${TAG#v}"
+          [ -n "$V" ] || V="$(node -p "require('./package.json').version")"
+          if ! [[ "$V" =~ ^[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}$ ]]; then
+            echo "::error::A tag precisa ser assim: v1.2.0"; exit 1
+          fi
+          echo "numero=$V" >> "$GITHUB_OUTPUT"
+      - run: node tools/nativo.mjs --check
+      - run: npm ci
+      - run: npm test
+
+  android:
+    needs: versao
+    runs-on: ubuntu-latest
+    env: { APP_VERSION: "${{ needs.versao.outputs.numero }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run android
+      - name: Preparar chave
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then echo "::error::Falta a chave do Android. Rode npm run chave e cadastre os dois segredos."; exit 1; fi
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/planner.p12"
+      - name: Compilar APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/planner.p12
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "../Planner-$APP_VERSION.apk"
+      - uses: actions/upload-artifact@v5
+        with: { name: android, path: "Planner-*.apk", if-no-files-found: error }
+
+  iphone:
+    needs: versao
+    runs-on: macos-26
+    timeout-minutes: 40
+    env: { APP_VERSION: "${{ needs.versao.outputs.numero }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run ios
+      - name: Compilar sem assinatura
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION="$APP_VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Empacotar
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry "Planner-$APP_VERSION.ipa" Payload
+      - uses: actions/upload-artifact@v5
+        with: { name: iphone, path: "Planner-*.ipa", if-no-files-found: error }
+
+  # Só publica quando Android e iPhone deram certo. O pacote das telas vai por último,
+  # porque é ele que faz o app oferecer a atualização.
+  publicar:
+    needs: [versao, android, iphone]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env: { APP_VERSION: "${{ needs.versao.outputs.numero }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/empacotar-web.mjs
+      - uses: actions/upload-artifact@v5
+        with: { name: telas, path: "planner-web-*.zip", if-no-files-found: error }
+      - if: github.event_name == 'release'
+        uses: actions/download-artifact@v5
+        with: { path: pronto, merge-multiple: true }
+      - if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" pronto/Planner-*.apk pronto/Planner-*.ipa --clobber
+          gh release upload "$TAG" planner-web-*.zip --clobber
