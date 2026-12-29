@@ -17,6 +17,9 @@ export function seed () {
     ['f-' + t.slice(0, 7)]: { tx: { a: { k: 'd', v: 45.9, n: 'Farmácia', c: 'saude', p: 'Pix', dt: t, o: 1 } } }
   }
 }
+let frames = 0
+const count = () => { frames++; requestAnimationFrame(count) }
+count()
 const measure = () => {
   const W = innerWidth; const root = document.querySelector('dialog[open]') || document.body; const bad = []
   root.querySelectorAll('*').forEach(e => {
@@ -25,19 +28,24 @@ const measure = () => {
     if (r.right > W + 1 || r.left < -1) bad.push(`${e.tagName}.${e.className} ${Math.round(r.left)}..${Math.round(r.right)}`)
     if (e.tagName !== 'TEXTAREA' && e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX)) bad.push('ROLA ' + e.tagName + '.' + e.className)
   })
-  return JSON.stringify({ W, H: innerHeight, page: document.documentElement.scrollWidth, bad: bad.slice(0, 5) })
+  const hit = document.elementFromPoint(200, 140)
+  return JSON.stringify({ s: Math.round(performance.now() / 1000), quadros: frames, em: hit && (hit.id || hit.className || hit.tagName), titulo: document.querySelector('#ttl')?.textContent, W, H: innerHeight, page: document.documentElement.scrollWidth, bad: bad.slice(0, 5) })
 }
 const shot = async name => { await wait(900); console.log(`TELA ${name} ${measure()}`); await wait(5000) }
 export async function tour () {
   await wait(3000)
   const tap = s => { const e = typeof s === 'string' ? document.querySelector(s) : s; if (!e) console.log('FALTA ' + s); e?.click() }
-  // O campo de hora como era antes, para confirmar a causa do balanço
-  const old = document.createElement('div')
-  old.innerHTML = '<div style="width:308px;overflow:auto;border:0"><label style="display:flex;justify-content:space-between;gap:16px"><span>x</span><input type="time" value="07:00" style="min-height:44px;border:1.5px solid;padding:0 10px;width:120px;box-sizing:border-box"></label><input type="time" value="07:00" style="width:100%;padding:7px 2px;border:0"></div>'
-  document.body.append(old)
-  const [a, b] = old.querySelectorAll('input'); const box = old.firstChild
-  console.log('MEDIDA antigo ' + JSON.stringify({ pedido: 120, real: a.offsetWidth, cheio: b.offsetWidth, caixa: box.clientWidth, conteudo: box.scrollWidth }))
-  old.remove()
+  // Os Ajustes como eram na 1.1.0, para achar a causa do balanço para os lados
+  const css = 'border:0;border-bottom:1.5px solid;background:transparent;padding:7px 2px;border-radius:0;min-height:40px;font-size:16px;'
+  const old = document.createElement('dialog'); old.style.cssText = 'transition:none;translate:none;inset:0;margin:auto;padding:22px;width:370px;max-height:500px;overflow:auto;display:grid;gap:12px;height:auto'
+  old.innerHTML = `<label style="display:flex;justify-content:space-between;min-height:44px"><span>Avisos</span><input type="checkbox" style="${css}width:28px;height:28px"></label>
+    <label style="display:flex;justify-content:space-between;gap:16px"><span>Resumo</span><input type="time" value="07:00" style="-webkit-appearance:auto;min-height:44px;border:1.5px solid;border-radius:8px;padding:0 10px;width:120px;box-sizing:border-box"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button>Salvar cópia</button><label style="text-align:center">Abrir arquivo<input type="file" style="${css}position:absolute;opacity:0;width:1px;height:1px"></label></div><div style="height:700px"></div>`
+  document.body.append(old); old.showModal(); await wait(400)
+  const full = old.scrollWidth; old.scrollLeft = 60
+  console.log('MEDIDA antigo ' + JSON.stringify({ caixa: old.clientWidth, conteudo: full, andou: old.scrollLeft, largura: [...old.querySelectorAll('input')].map(e => e.type + ' ' + e.offsetWidth + ' ate ' + Math.round(e.getBoundingClientRect().right - old.getBoundingClientRect().left)) }))
+  old.close(); old.remove()
+  await shot('abertura'); await wait(20000)
   await shot('dia'); tap('#seg [data-seg=semana]'); await shot('semana'); tap('#seg [data-seg=mes]'); await shot('mes')
   tap('#bar [data-tab=tarefas]'); await shot('tarefas'); tap('.tk .mo'); await shot('opcoes'); tap('#mnD [data-x=fim]'); await wait(500)
   tap('#bar [data-tab=metas]'); await shot('metas'); tap('.kt'); await shot('meta'); tap('#mnD [data-x=fim]'); await wait(500)

@@ -216,7 +216,7 @@ $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datas
 $('#bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.tab,G=GR.find(x=>x[0]==k);if(grOf(view)!=G)return go(seen[k]||G[3][0][0]);if(scrollY>40)return scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});cur=clamp(now());go(G[3][0][0])};
 /* folha genérica: opções de um item ou campos para editar */
 const mn=$('#mnD');let SH=null;
-const shell=(id,t,body,foot='')=>`<header class="shh"><i class="grab"></i><h2 id="${id}">${E(t)}</h2><button class="ib" data-x="fim" aria-label="Fechar">${ic('x')}</button></header><div class="shb">${body}</div>${foot?`<footer class="shf">${foot}</footer>`:''}`;
+const shell=(id,t,body,foot='')=>`<header class="shh"><i class="grab"></i><h2 id="${id}" tabindex="-1" autofocus>${E(t)}</h2><button class="ib" data-x="fim" aria-label="Fechar">${ic('x')}</button></header><div class="shb">${body}</div>${foot?`<footer class="shf">${foot}</footer>`:''}`;
 const paint=()=>{const y=$('.shb',mn)?.scrollTop||0;mn.innerHTML=shell('mnT',SH.t,SH.body());$('.shb',mn).scrollTop=y};
 const sheet=(t,body,end)=>{SH={t,body,end,f:[]};paint();if(!mn.open)mn.showModal()};
 const menu=(t,items)=>{const f=items.filter(Boolean);sheet(t||'Opções',()=>`<div class="mnu">${f.map(([l,i,,c],n)=>`<button data-mi="${n}" class="${c||''}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`);SH.f=f};
@@ -257,7 +257,7 @@ M0.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(s.tg){const[id,p]=sp(s.tg);put(id,p,g(id,p)?null:1);return draw()}
  if(s.rm)return rm(...sp(s.rm));
  if(s.mo)return itemMenu(...sp(s.mo),s.l);
- if(s.mk){const[id,p]=sp(s.mk),x=g(id,p),was={c:x.c||null,d:x.d||null},mvTo=c=>{move(s.mk,c);toast('Movida para '+KC.find(k=>k[0]==c)[1],()=>{put(id,p+'.d',was.d);put(id,p+'.c',was.c)})};return menu(x.t,[...KC.filter(([c])=>c!=s.c).map(([c,t])=>['Mover para '+t.toLowerCase(),'move',()=>mvTo(c)]),lem(id,p),['Apagar','trash',()=>rm(id,p),'dg']])}
+ if(s.mk){const[id,p]=sp(s.mk),x=g(id,p),was={c:x.c||null,d:x.d||null},mvTo=c=>{move(s.mk,c);toast('Movida para '+KC.find(k=>k[0]==c)[1],()=>{put(id,p+'.d',was.d);put(id,p+'.c',was.c)})};return menu(x.t,[...KC.filter(([c])=>c!=s.c).map(([c,t])=>['Mover para '+t,'move',()=>mvTo(c)]),lem(id,p),['Apagar','trash',()=>rm(id,p),'dg']])}
  if(s.col){draft.col=s.col;return draw()}
  if(s.ke)return krEdit(...sp(s.ke));
  if(s.he)return habEdit(s.he);

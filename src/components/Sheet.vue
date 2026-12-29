@@ -13,7 +13,7 @@ defineExpose({ close: () => box.value.close() })
 
 <template>
   <dialog ref="box" :aria-labelledby="id" @cancel="e => locked && e.preventDefault()" @close="emit('close')">
-    <header class="shh"><i class="grab"></i><h2 :id="id">{{ title }}</h2><button class="ib" aria-label="Fechar" :disabled="locked" @click="box.close()"><Icon name="x" /></button></header>
+    <header class="shh"><i class="grab"></i><h2 :id="id" tabindex="-1" autofocus>{{ title }}</h2><button class="ib" aria-label="Fechar" :disabled="locked" @click="box.close()"><Icon name="x" /></button></header>
     <div class="shb"><slot /></div>
     <footer v-if="$slots.foot" class="shf"><slot name="foot" /></footer>
   </dialog>
