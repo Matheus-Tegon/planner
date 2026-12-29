@@ -47,11 +47,31 @@ export async function applyUpdate (text) {
   state.docs = r.docs; state.events = r.events
   await save('docs', 'events'); emit()
 }
+/** Grava os lançamentos importados e guarda quais foram, para poder desfazer. */
+export async function importDocs (name, add) {
+  const ids = []
+  for (const [doc, { tx }] of Object.entries(add)) {
+    const target = (state.docs[doc] ||= {}).tx ||= {}
+    for (const [id, t] of Object.entries(tx)) if (!target[id]) { target[id] = clone(t); ids.push([doc, id]) }
+  }
+  state.prefs.lastImport = { name, at: Date.now(), ids }
+  await save('docs', 'prefs'); emit()
+  return ids.length
+}
+export async function undoImport () {
+  // Pelo código, em qualquer mês: a pessoa pode ter mudado a data de um deles depois
+  let n = 0
+  for (const [, id] of state.prefs.lastImport?.ids || []) for (const [doc, d] of Object.entries(state.docs)) if (/^f-/.test(doc) && d?.tx && id in d.tx) { if (d.tx[id]) n++; delete d.tx[id] }
+  delete state.prefs.lastImport
+  await save('docs', 'prefs'); emit()
+  return n
+}
 export async function restore (text) {
   if (parseUpdate(text)) throw new Error('Este arquivo é uma atualização. Entre no planner e abra por Ajustes.')
   let b
   try { b = JSON.parse(text) } catch { throw new Error('Este arquivo não é uma cópia do Planner.') }
   if (b?.app !== 'planner-2027' || !isObject(b.docs) || !Array.isArray(b.events)) throw new Error('Este arquivo não é uma cópia do Planner.')
   state.docs = b.docs; state.events = b.events
-  await save('docs', 'events'); emit()
+  delete state.prefs.lastImport
+  await save('docs', 'events', 'prefs'); emit()
 }

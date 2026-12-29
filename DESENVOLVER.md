@@ -33,7 +33,8 @@ O app procura versão nova ao abrir, no máximo uma vez por hora. Também dá pa
 Quando a parte nativa muda, registre antes de lançar: `npm run nativo -- 1.2.0` (o número da próxima release) e faça commit. Se esquecer, a Action para e avisa.
 
 ## Desenvolver
-- `npm run dev`: abre no navegador. `npm test`: testa avisos e atualização.
+- `npm run dev`: abre no navegador. `npm test`: testa avisos, atualização e importação.
 - `src/planner.js`: telas. `src/lib/plan.js`: quando avisar. `src/lib/release.js`: que atualização oferecer. `src/lib/store.js`: dados. `src/lib/areas.js`: nomes padrão das áreas.
 - Em **Actions > Gerar arquivos da release > Run workflow** dá para compilar sem publicar.
+- Importar extrato: `src/lib/statement.js` lê, reconhece as colunas e compara com o que já existe; `src/lib/importer.js` abre o arquivo; `src/components/Import.vue` é a tela. Banco com formato diferente: acrescente um exemplo fictício em `tests/statement.test.js` e ajuste `NAMES`.
 - Arquivo de atualização (junta sem duplicar): formato em `src/lib/combine.js`. Use sempre o mesmo id para o mesmo lançamento.

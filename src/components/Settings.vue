@@ -11,7 +11,7 @@ import Icon from './Icon.vue'
 import Areas from './Areas.vue'
 import { canUpdate, check, VERSION } from '../lib/updater.js'
 
-const emit = defineEmits(['close', 'update'])
+const emit = defineEmits(['close', 'update', 'importar'])
 const looking = ref(false)
 const upMessage = ref('')
 async function look () {
@@ -19,7 +19,7 @@ async function look () {
   try { const u = await check({ manual: true }); if (u) emit('update', u); else upMessage.value = 'Você já tem a versão mais nova.' } catch { upMessage.value = 'Não consegui consultar o GitHub. Confira a internet e tente de novo.' }
   looking.value = false
 }
-const prefs = reactive({ ...state.prefs })
+const prefs = reactive({ on: state.prefs.on, morning: state.prefs.morning, evening: state.prefs.evening })
 const allowed = ref('granted')
 const message = ref('')
 const dataMessage = ref('')
@@ -123,7 +123,8 @@ async function confirmRestore () {
     </div>
     <div v-else class="grp">
       <button class="rw" @click="exportCopy"><Icon name="save" /><span>Salvar cópia</span></button>
-      <label class="rw file"><Icon name="open" /><span>Abrir arquivo</span><input type="file" accept=".json,application/json" @change="pick"></label>
+      <button class="rw" @click="emit('importar')"><Icon name="money" /><span>Importar extrato ou planilha</span></button>
+      <label class="rw file"><Icon name="open" /><span>Abrir cópia do planner</span><input type="file" accept=".json,application/json" @change="pick"></label>
     </div>
     <p v-if="dataMessage" class="note" role="status">{{ dataMessage }}</p>
     <p class="note">Ficam só neste celular. Se apagar o app, eles somem. Salve uma cópia de vez em quando.</p>
@@ -135,26 +136,8 @@ async function confirmRestore () {
 </template>
 
 <style scoped>
-h3 { margin: 22px 0 8px; font-size: 16px; }
-h3:first-child { margin-top: 4px; }
-.grp { border-radius: 16px; background: var(--fill); overflow: hidden; }
-.rw { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 6px 14px; border: 0; background: none; color: var(--ink); font-size: 16px; font-weight: 700; text-align: left; }
-.rw + .rw { border-top: 1px solid var(--line); }
-.rw > span:not(.icw) { flex: 1; min-width: 0; }
-.rw :deep(.ic) { width: 22px; height: 22px; color: var(--en); }
-button.rw:active, .file:active { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.two-l { display: grid; gap: 0; align-content: center; padding-block: 9px; }
-.two-l b { overflow-wrap: anywhere; line-height: 1.3; }
-.two-l small { font-weight: 500; }
 .link { color: var(--en); }
 .rw input[type=time] { flex: none; width: 128px; min-height: 40px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); text-align: center; font-weight: 700; }
-.sw { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 54px; min-height: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 16px; background: var(--line); transition: background-color .18s; }
-.sw::before { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: translate .18s; }
-.sw:checked { background: var(--en); }
-.sw:checked::before { translate: 22px 0; }
-.file { position: relative; cursor: pointer; }
-.file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; }
-.note { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.45; }
 .warn { margin-top: 8px; color: var(--co); font-weight: 700; }
 .ask { display: grid; gap: 10px; }
 .ask ul { list-style: none; margin: 0; padding: 0; }

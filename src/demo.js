@@ -35,22 +35,19 @@ const shot = async name => { await wait(900); console.log(`TELA ${name} ${measur
 export async function tour () {
   await wait(3000)
   const tap = s => { const e = typeof s === 'string' ? document.querySelector(s) : s; if (!e) console.log('FALTA ' + s); e?.click() }
-  // Os Ajustes como eram na 1.1.0, para achar a causa do balanço para os lados
-  const css = 'border:0;border-bottom:1.5px solid;background:transparent;padding:7px 2px;border-radius:0;min-height:40px;font-size:16px;'
-  const old = document.createElement('dialog'); old.style.cssText = 'transition:none;translate:none;inset:0;margin:auto;padding:22px;width:370px;max-height:500px;overflow:auto;display:grid;gap:12px;height:auto'
-  old.innerHTML = `<label style="display:flex;justify-content:space-between;min-height:44px"><span>Avisos</span><input type="checkbox" style="${css}width:28px;height:28px"></label>
-    <label style="display:flex;justify-content:space-between;gap:16px"><span>Resumo</span><input type="time" value="07:00" style="-webkit-appearance:auto;min-height:44px;border:1.5px solid;border-radius:8px;padding:0 10px;width:120px;box-sizing:border-box"></label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button>Salvar cópia</button><label style="text-align:center">Abrir arquivo<input type="file" style="${css}position:absolute;opacity:0;width:1px;height:1px"></label></div><div style="height:700px"></div>`
-  document.body.append(old); old.showModal(); await wait(400)
-  const full = old.scrollWidth; old.scrollLeft = 60
-  console.log('MEDIDA antigo ' + JSON.stringify({ caixa: old.clientWidth, conteudo: full, andou: old.scrollLeft, largura: [...old.querySelectorAll('input')].map(e => e.type + ' ' + e.offsetWidth + ' ate ' + Math.round(e.getBoundingClientRect().right - old.getBoundingClientRect().left)) }))
-  old.close(); old.remove()
   await shot('abertura'); await wait(20000)
   await shot('dia'); tap('#seg [data-seg=semana]'); await shot('semana'); tap('#seg [data-seg=mes]'); await shot('mes')
   tap('#bar [data-tab=tarefas]'); await shot('tarefas'); tap('.tk .mo'); await shot('opcoes'); tap('#mnD [data-x=fim]'); await wait(500)
   tap('#bar [data-tab=metas]'); await shot('metas'); tap('.kt'); await shot('meta'); tap('#mnD [data-x=fim]'); await wait(500)
   tap('#bar [data-tab=habitos]'); await shot('habitos'); tap('#bar [data-tab=financas]'); await shot('dinheiro')
   tap('[data-act=lancar]'); await shot('lancar'); tap('#mnD [data-x=fim]'); await wait(500)
+  const give = (name, data) => { const d = new DataTransfer(); d.items.add(new File([data], name)); const i = document.querySelector('.imp input[type=file]'); i.files = d.files; i.dispatchEvent(new Event('change')) }
+  const read = async name => { await wait(1500); const b = document.querySelector('.imp .shb'); b.scrollLeft = 60; console.log(`IMPORTAR ${name} ` + JSON.stringify({ soma: document.querySelector('.imp .sum')?.innerText, botao: document.querySelector('.imp .shf')?.innerText, erro: document.querySelector('.imp .strong')?.innerText, andou: b.scrollLeft })) }
+  tap('[data-importar]'); await shot('importar')
+  give('conta.csv', Uint8Array.from('Data Lançamento;Histórico;Descrição;Valor;Saldo\r\n01/12/2026;Compra no débito;Farmácia Exemplo;-1.234,56;10,00\r\n02/11/2026;Pix enviado;Fulano de Tal;-80,00;10,00\r\n', c => c.charCodeAt(0))); await read('csv'); await shot('conferir')
+  tap([...document.querySelectorAll('.imp .rw')].find(e => /outro arquivo/.test(e.textContent))); await wait(300)
+  give('planilha.xlsx', await (await fetch((await import('../tests/arquivos/planilha.xlsx?url')).default)).arrayBuffer()); await read('excel')
+  tap('.imp .shf .b'); await shot('importado'); tap('.imp .shf .b'); await shot('gastos'); await wait(300)
   tap('#cfg'); await shot('ajustes')
   const s = document.querySelector('.settings .shb'); s.scrollLeft = 60
   console.log('MEDIDA ajustes ' + JSON.stringify({ andou: s.scrollLeft, caixa: s.clientWidth, conteudo: s.scrollWidth, hora: [...s.querySelectorAll('input[type=time]')].map(e => e.offsetWidth) }))

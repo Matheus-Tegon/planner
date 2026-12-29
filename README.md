@@ -20,6 +20,13 @@ Precisa do iOS 17.5 ou mais novo, de um computador e de uma conta Apple gratuita
 
 A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova sozinho com o computador ligado na mesma rede. Se vencer, instale de novo por cima, sem apagar o app.
 
+## Importar gastos do banco
+Em **Dinheiro**, toque em **Importar extrato** e escolha o arquivo do banco, da fatura do cartão ou uma planilha sua. Vale CSV, Excel (`.xlsx`) e OFX. O arquivo é lido no próprio aparelho e não é enviado a ninguém.
+
+Você confere tudo antes de entrar. O planner reconhece as colunas, sugere as categorias e deixa de fora o que já estava lá, então dá para importar o mesmo período de novo. Se algo sair errado, abra **Importar extrato** outra vez e toque em **Desfazer importação**.
+
+Para uma planilha sua, use uma linha por gasto, com as colunas Data, Descrição e Valor. Categoria é opcional.
+
 ## Atualizações
 Quando sai uma versão nova, o app avisa e se atualiza. Seus dados continuam lá.
 

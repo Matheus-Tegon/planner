@@ -1,0 +1,19 @@
+/* Linhas agrupadas das folhas de Ajustes e Importar. */
+.shb h3 { margin: 22px 0 8px; font-size: 16px; }
+.shb h3:first-child { margin-top: 4px; }
+.shb .grp { border-radius: 16px; background: var(--fill); overflow: hidden; }
+.shb .rw { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 6px 14px; border: 0; background: none; color: var(--ink); font-size: 16px; font-weight: 700; text-align: left; }
+.shb .rw + .rw { border-top: 1px solid var(--line); }
+.shb .rw > span:not(.icw) { flex: 1; min-width: 0; font-weight: 700; }
+.shb .rw .ic { width: 22px; height: 22px; color: var(--en); }
+.shb button.rw:active, .shb .file:active { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.shb .two-l { display: grid; gap: 0; align-content: center; padding-block: 9px; }
+.shb .two-l b { overflow-wrap: anywhere; line-height: 1.3; }
+.shb .two-l small { font-weight: 500; }
+.shb .sw { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 54px; min-height: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 16px; background: var(--line); transition: background-color .18s; }
+.shb .sw::before { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: translate .18s; }
+.shb .sw:checked { background: var(--en); }
+.shb .sw:checked::before { translate: 22px 0; }
+.shb .file { position: relative; cursor: pointer; }
+.shb .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; }
+.shb .note { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.45; }
