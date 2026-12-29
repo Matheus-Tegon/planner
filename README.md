@@ -1,0 +1,30 @@
+# Planner 2027
+
+Um planner de papel dentro do celular: metas por trimestre, semana, dia, tarefas, hábitos e dinheiro. Grátis, sem conta e sem anúncio.
+
+**Seus dados são só seus.** Tudo o que você escreve fica no seu celular. Não existe servidor, e ninguém mais vê o que você anota, nem quem fez o app. Você começa com o planner vazio e dá nome às suas próprias áreas.
+
+O app só usa a internet para ver no GitHub se saiu versão nova.
+
+## Instalar no Android
+1. No celular, abra a [versão mais recente](https://github.com/Matheus-Tegon/planner/releases/latest) e baixe o arquivo que termina em `.apk`.
+2. Toque no arquivo e permita instalar apps dessa fonte, se o Android pedir.
+3. Abra o Planner e permita os avisos.
+
+## Instalar no iPhone
+Precisa do iOS 17.5 ou mais novo, de um computador e de uma conta Apple gratuita.
+
+1. No computador, baixe o arquivo `.ipa` da [versão mais recente](https://github.com/Matheus-Tegon/planner/releases/latest).
+2. Instale o Sideloadly pelo site oficial, sideloadly.io. Ligue o iPhone no cabo, arraste o `.ipa`, informe sua conta Apple e deixe a renovação automática ligada.
+3. No iPhone, ative o **Modo Desenvolvedor** em Ajustes, Privacidade e Segurança. Depois confie na sua conta em Ajustes, Geral, VPN e Gerenciamento de Dispositivo.
+
+A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova sozinho com o computador ligado na mesma rede. Se vencer, instale de novo por cima, sem apagar o app.
+
+## Atualizações
+Quando sai uma versão nova, o app avisa e se atualiza. Seus dados continuam lá.
+
+## Não perca seus dados
+Eles ficam só no aparelho: **se apagar o app ou perder o celular, eles somem**. Em **Ajustes > Salvar cópia**, guarde uma cópia de vez em quando. É com ela que você passa para um celular novo.
+
+---
+Quer mexer no código ou lançar uma versão? Veja [DESENVOLVER.md](DESENVOLVER.md).

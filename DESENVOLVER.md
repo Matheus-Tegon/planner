@@ -1,17 +1,12 @@
-# Planner 2027 para Android e iPhone
+# Desenvolver e lançar versões
 
 Vue 3 + Capacitor. Dados no aparelho, avisos do próprio sistema, sem servidor. A cada release no GitHub, o app oferece a atualização. No iPhone, precisa do iOS 17.5 ou mais novo.
 
 ## Primeira vez
-O repositório precisa ser **público**: o app lê as releases sem login. O código não tem dados pessoais. Crie o repositório vazio no GitHub e rode nesta pasta:
+O repositório precisa ser **público**: o app lê as releases sem login. Falta só cadastrar a chave do Android. Nesta pasta:
 
     npm install
     npm run chave
-    git init -b main
-    git add .
-    git commit -m "Planner"
-    git remote add origin https://github.com/SEU-USUARIO/planner.git
-    git push -u origin main
 
 `npm run chave` cria a pasta `chave/`, que nunca vai para o GitHub. Em **Settings > Secrets and variables > Actions**, crie dois segredos com o conteúdo dos arquivos:
 
@@ -37,17 +32,7 @@ O app procura versão nova ao abrir, no máximo uma vez por hora. Também dá pa
 
 Quando a parte nativa muda, registre antes de lançar: `npm run nativo -- 1.2.0` (o número da próxima release) e faça commit. Se esquecer, a Action para e avisa.
 
-## Instalar
-**Android:** abra o `.apk` da release no celular e permita instalar dessa fonte.
-
-**iPhone (Windows, Apple ID gratuito):**
-1. Instale o Sideloadly pelo site oficial, sideloadly.io, e o iTunes na versão que ele pedir.
-2. Ligue o iPhone no cabo, arraste o `.ipa`, informe o Apple ID e deixe a renovação automática ligada.
-3. No iPhone, ative o **Modo Desenvolvedor** em Ajustes, Privacidade e Segurança. Depois confie no seu Apple ID em Ajustes, Geral, VPN e Gerenciamento de Dispositivo.
-
-A assinatura gratuita vence em 7 dias e o Sideloadly renova com o PC ligado na mesma rede. Atualizar por dentro não renova a assinatura. Se vencer, reinstale por cima. **Não apague o app**: apagar remove os dados.
-
 ## Desenvolver
 - `npm run dev`: abre no navegador. `npm test`: testa avisos e atualização.
-- `src/planner.js`: telas. `src/lib/plan.js`: quando avisar. `src/lib/release.js`: que atualização oferecer. `src/lib/store.js`: dados.
+- `src/planner.js`: telas. `src/lib/plan.js`: quando avisar. `src/lib/release.js`: que atualização oferecer. `src/lib/store.js`: dados. `src/lib/areas.js`: nomes padrão das áreas.
 - Em **Actions > Gerar arquivos da release > Run workflow** dá para compilar sem publicar.

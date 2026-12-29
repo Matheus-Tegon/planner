@@ -88,3 +88,5 @@ html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;
 #cfg{flex:none}
 @media(max-width:820px){#wrap{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}#tabs{top:0;padding-top:calc(env(safe-area-inset-top) + 8px)}#cfg{order:3;margin-left:auto}#head .nav{order:2}}
 #toast{bottom:calc(env(safe-area-inset-bottom) + 22px)}
+h2 input.cn{border:0;border-bottom:1.5px dashed transparent;background:none;padding:0;min-width:0;flex:1;font:900 20px/1.25 "Zen Kaku Gothic New",system-ui,sans-serif;color:inherit}h2 input.cn:hover,h2 input.cn:focus{border-bottom-color:var(--line)}label.b,label.row{font-size:16px;color:var(--ink)}label.b.k{color:var(--bg)}
+.first{border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);padding:16px 18px;margin-bottom:16px}.first ol{margin:8px 0 0;padding-left:22px}.first li{padding:3px 0}.first a{color:var(--en);font-weight:700}

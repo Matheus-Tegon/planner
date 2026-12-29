@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { restore, setPrefs } from '../lib/store.js'
 import { askPermission, native } from '../lib/notify.js'
+import Areas from './Areas.vue'
 
 const emit = defineEmits(['done'])
 const step = ref('data')
@@ -24,10 +25,16 @@ async function allow () {
   <main class="welcome">
     <template v-if="step === 'data'">
       <h1>Planner 2027</h1>
-      <p>Seus dados ficam guardados neste celular. Para trazer o que você já tem, escolha o arquivo de cópia do Planner.</p>
-      <label class="b k">Trazer meus dados<input type="file" accept=".json,application/json" @change="pick"></label>
-      <button class="b" @click="step = 'alerts'">Começar em branco</button>
+      <p>Seu ano em metas por trimestre, hábitos, tarefas e dinheiro. Tudo o que você escrever fica só neste celular.</p>
+      <button class="b k" @click="step = 'areas'">Começar</button>
+      <label class="b">Já tenho uma cópia<input type="file" accept=".json,application/json" @change="pick"></label>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
+    </template>
+    <template v-else-if="step === 'areas'">
+      <h1>O que importa para você em 2027?</h1>
+      <p>O planner tem quatro áreas. Troque os nomes ou deixe como estão. Dá para mudar depois em Ajustes.</p>
+      <Areas />
+      <button class="b k" @click="step = 'alerts'">Continuar</button>
     </template>
     <template v-else>
       <h1>Posso te avisar?</h1>

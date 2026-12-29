@@ -5,6 +5,7 @@ import { Share } from '@capacitor/share'
 import { backup, onChange, restore, setPrefs, state } from '../lib/store.js'
 import { askPermission, isIos, native, permission, test, upcoming } from '../lib/notify.js'
 import { iso } from '../lib/dates.js'
+import Areas from './Areas.vue'
 import { canUpdate, check, VERSION } from '../lib/updater.js'
 
 const emit = defineEmits(['close', 'update'])
@@ -69,6 +70,8 @@ async function confirmRestore () {
       <ul v-if="next.length"><li v-for="n in next" :key="n.id"><b>{{ n.title }}</b><span class="s">{{ when(n.at) }}</span></li></ul>
       <p v-else class="s">Nenhum por enquanto. Use o ícone de calendário ao lado de um item para criar um lembrete.</p>
     </template>
+    <h3>Suas áreas</h3>
+    <Areas />
     <h3>Cópia dos dados</h3>
     <p class="s">Seus dados ficam só neste celular. Se apagar o app, eles somem. Salve uma cópia de vez em quando.</p>
     <div v-if="pending" class="ask">
