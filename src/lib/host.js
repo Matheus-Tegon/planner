@@ -1,6 +1,6 @@
 // Ponte entre o planner e o armazenamento do aparelho, com a mesma interface que ele já usava.
 import { fromRequest, toPlanner } from './events.js'
-import { addEvent, clone, onChange, patchDoc, removeEvent, state } from './store.js'
+import { addEvent, clone, moveEvent, onChange, patchDoc, removeEvent, state } from './store.js'
 
 const newId = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 
@@ -29,6 +29,7 @@ const reminders = {
   },
   async callTool (_s, tool, q) {
     if (tool === 'create_event') { const e = fromRequest(q, newId()); await addEvent(e); return { payload: { id: e.id } } }
+    if (tool === 'move_event') { await moveEvent(q.eventId, q.day); return { payload: {} } }
     if (tool === 'delete_event') { await removeEvent(q.eventId); return { payload: {} } }
     throw { code: 'bad_request' }
   },

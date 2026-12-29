@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
+import Sheet from './Sheet.vue'
 import { install, postpone, VERSION } from '../lib/updater.js'
 
 const props = defineProps({ update: Object, prepare: Function })
@@ -9,7 +10,6 @@ const busy = ref(false)
 const percent = ref(0)
 const error = ref('')
 const apkReady = ref(false)
-onMounted(() => box.value.showModal())
 const how = computed(() => ({
   inside: 'Leva poucos segundos e seus dados continuam aqui.',
   apk: 'O Android vai pedir para instalar. Seus dados continuam aqui.',
@@ -29,25 +29,22 @@ function later () { postpone(props.update.version); box.value.close() }
 </script>
 
 <template>
-  <dialog ref="box" class="update" aria-labelledby="upT" @cancel="e => busy && e.preventDefault()" @close="emit('close')">
-    <h2 id="upT">Versão {{ update.version }} disponível</h2>
+  <Sheet ref="box" class="update" :title="`Versão ${update.version} disponível`" :locked="busy" @close="emit('close')">
     <p class="s">Você está na {{ VERSION }}. {{ how }}</p>
     <p v-if="update.notes" class="notes">{{ update.notes }}</p>
-    <div v-if="busy" role="status"><progress :value="percent" max="100"></progress><p class="s">Baixando, {{ percent }}%</p></div>
     <p v-if="apkReady" class="s" role="status">Se a instalação não abriu, permita instalar apps do Planner e toque em Atualizar de novo.</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <a v-if="update.kind === 'computer'" class="b k" :href="update.page" target="_blank" rel="noopener">Ver no GitHub</a>
-    <button v-else class="b k" :disabled="busy" @click="go">{{ busy ? 'Atualizando…' : 'Atualizar' }}</button>
-    <button class="b" :disabled="busy" @click="later">Depois</button>
-  </dialog>
+    <template #foot>
+      <div v-if="busy" role="status"><progress :value="percent" max="100"></progress><p class="s">Baixando, {{ percent }}%</p></div>
+      <a v-if="update.kind === 'computer'" class="b k" :href="update.page" target="_blank" rel="noopener">Ver no GitHub</a>
+      <button v-else class="b k" :disabled="busy" @click="go">{{ busy ? 'Atualizando…' : 'Atualizar' }}</button>
+      <button class="b" :disabled="busy" @click="later">Depois</button>
+    </template>
+  </Sheet>
 </template>
 
 <style scoped>
-.update { box-sizing: border-box; }
-.update[open] { display: grid; gap: 12px; }
-.notes { white-space: pre-line; max-height: 34vh; overflow: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere; }
+.notes { white-space: pre-line; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; overflow-wrap: anywhere; }
 progress { width: 100%; height: 10px; accent-color: var(--en); }
-a.b { text-align: center; text-decoration: none; box-sizing: border-box; }
-.b:disabled { opacity: .55; }
-.error { color: var(--co); font-weight: 700; }
+.error { color: var(--co); font-weight: 700; margin-top: 12px; }
 </style>

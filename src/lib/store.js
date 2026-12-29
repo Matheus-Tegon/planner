@@ -35,6 +35,7 @@ export async function load () {
 }
 export async function patchDoc (id, patch) { state.docs[id] = merge(state.docs[id], clone(patch)); await save('docs'); emit() }
 export async function addEvent (e) { state.events.push(e); await save('events'); emit() }
+export async function moveEvent (id, day) { state.events = state.events.map(e => e.id === id && !e.days?.length ? { ...e, day } : e); await save('events'); emit() }
 export async function removeEvent (id) { state.events = state.events.filter(e => e.id !== id); await save('events'); emit() }
 export async function setPrefs (p) { Object.assign(state.prefs, p); await save('prefs'); emit() }
 

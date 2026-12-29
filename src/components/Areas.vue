@@ -17,5 +17,5 @@ const save = k => patchDoc('cfg', { goals: { [k]: names[k].trim() || null } })
 .areas { display: grid; gap: 8px; width: 100%; }
 label { display: flex; align-items: center; gap: 12px; }
 i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
-input { flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 12px; background: var(--bg); font-size: 16px; }
+input { flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; background: var(--bg); font-size: 16px; }
 </style>

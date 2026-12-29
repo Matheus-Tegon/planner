@@ -1,0 +1,50 @@
+name: Telas no iPhone
+# Rode em Actions, ou envie o código para o ramo "telas".
+# Abre o app em um simulador de iPhone com dados inventados, mede e fotografa cada tela.
+on:
+  workflow_dispatch:
+  push:
+    branches: [telas]
+permissions:
+  contents: read
+jobs:
+  telas:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    env: { TZ: America/Sao_Paulo, DEMO: "1" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run ios
+      - name: Compilar para o simulador
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build | tail -3
+      - name: Fotografar
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          r=sorted(k for k,v in d.items() if 'iOS' in k and any('iPhone' in x['name'] for x in v))[-1]
+          p=[x for x in d[r] if 'iPhone' in x['name']]
+          p.sort(key=lambda x:('Pro' in x['name'] or 'Max' in x['name'] or 'Plus' in x['name'] or 'Air' in x['name'], x['name']))
+          print(p[0]['udid']); print(r, p[0]['name'], file=sys.stderr)")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -1
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array pt-BR
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale pt_BR
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/App.app
+          mkdir -p telas
+          (sleep 420; xcrun simctl terminate "$UDID" br.tegon.planner2027) & 
+          xcrun simctl launch --console-pty "$UDID" br.tegon.planner2027 2>&1 | while IFS= read -r l; do
+            case "$l" in
+              *"TELA FIM"*) xcrun simctl terminate "$UDID" br.tegon.planner2027; break;;
+              *"TELA "*) n=$(printf '%s' "$l" | sed -E 's/.*TELA ([a-z-]+).*/\1/'); echo "$l"; xcrun simctl io "$UDID" screenshot "telas/$n.png" >/dev/null 2>&1;;
+              *MEDIDA*|*FALTA*|*rror*) echo "$l";;
+            esac
+          done || true
+          for f in telas/*.png; do sips -Z 760 -s format jpeg -s formatOptions 55 "$f" --out "${f%.png}.jpg" >/dev/null; echo "FOTO $(basename "${f%.png}")"; base64 -b 200 -i "${f%.png}.jpg"; echo "FOTO_FIM"; done
+      - uses: actions/upload-artifact@v5
+        with: { name: telas-iphone, path: telas/*.png }
