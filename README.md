@@ -4,7 +4,7 @@ Um planner de papel dentro do celular: metas por trimestre, semana, dia, tarefas
 
 **Seus dados são só seus.** Tudo o que você escreve fica no seu celular. Não existe servidor, e ninguém mais vê o que você anota, nem quem fez o app. Você começa com o planner vazio e dá nome às suas próprias áreas.
 
-O app só usa a internet para ver no GitHub se saiu versão nova.
+O app só usa a internet para ver no GitHub se saiu versão nova e baixar a atualização. Se o backup do celular (Google ou iCloud) estiver ligado, ele pode guardar uma cópia na sua própria conta.
 
 ## Instalar no Android
 1. No celular, abra a [versão mais recente](https://github.com/Matheus-Tegon/planner/releases/latest) e baixe o arquivo que termina em `.apk`.
