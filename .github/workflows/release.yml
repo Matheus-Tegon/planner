@@ -75,8 +75,10 @@ jobs:
 
   iphone:
     needs: versao
-    runs-on: macos-26
-    timeout-minutes: 40
+    runs-on: macos-26-intel # as máquinas ARM costumam ter fila longa
+    timeout-minutes: 60
+    permissions:
+      contents: write
     env: { APP_VERSION: "${{ needs.versao.outputs.numero }}" }
     steps:
       - uses: actions/checkout@v5
@@ -97,11 +99,16 @@ jobs:
           zip -qry "Planner-$APP_VERSION.ipa" Payload
       - uses: actions/upload-artifact@v5
         with: { name: iphone, path: "Planner-*.ipa", if-no-files-found: error }
+      - if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" Planner-*.ipa --clobber
 
-  # Só publica quando Android e iPhone deram certo. O pacote das telas vai por último,
-  # porque é ele que faz o app oferecer a atualização.
+  # O iPhone entra na release quando ficar pronto, sem segurar o Android.
+  # O pacote das telas vai por último, porque é ele que faz o app oferecer a atualização.
   publicar:
-    needs: [versao, android, iphone]
+    needs: [versao, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -117,11 +124,11 @@ jobs:
         with: { name: telas, path: "planner-web-*.zip", if-no-files-found: error }
       - if: github.event_name == 'release'
         uses: actions/download-artifact@v5
-        with: { path: pronto, merge-multiple: true }
+        with: { name: android, path: pronto }
       - if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          gh release upload "$TAG" pronto/Planner-*.apk pronto/Planner-*.ipa --clobber
+          gh release upload "$TAG" pronto/Planner-*.apk --clobber
           gh release upload "$TAG" planner-web-*.zip --clobber
