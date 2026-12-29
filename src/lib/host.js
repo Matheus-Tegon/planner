@@ -1,6 +1,7 @@
 // Ponte entre o planner e o armazenamento do aparelho, com a mesma interface que ele já usava.
 import { fromRequest, toPlanner } from './events.js'
-import { googleLink } from './gcal.js'
+import { Capacitor } from '@capacitor/core'
+import { googleLink, withLogin } from './gcal.js'
 import { addEvent, clone, moveEvent, onChange, patchDoc, removeEvent, state } from './store.js'
 
 const newId = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
@@ -35,7 +36,7 @@ const reminders = {
     throw { code: 'bad_request' }
   },
   /** Endereço do Google Agenda para um lembrete salvo (id) ou para um que está sendo criado (pedido). */
-  google (x) { const e = typeof x === 'string' ? state.events.find(e => e.id === x) : fromRequest(x, ''); return e ? googleLink(e) : null },
+  google (x) { const e = typeof x === 'string' ? state.events.find(e => e.id === x) : fromRequest(x, ''); if (!e) return null; const link = googleLink(e); return Capacitor.getPlatform() === 'android' ? link : withLogin(link) },
   invalidate: async () => {}
 }
 

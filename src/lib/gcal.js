@@ -1,4 +1,6 @@
 // Link que abre o Google Agenda com o evento preenchido, na conta que já está no aparelho.
+// No Android o endereço direto abre o app da Agenda. No iPhone abre o Safari: sem conta conectada, o Google
+// mostraria uma página de propaganda e perderia o evento. Por isso passa antes pelo login, que segue direto se já houver conta.
 // O app não sabe de quem é a conta nem recebe nada de volta: a pessoa confere e salva lá.
 import { add, at, iso } from './dates.js'
 import { occurrences } from './events.js'
@@ -7,6 +9,8 @@ const CODES = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU']
 const compact = s => s.replace(/[-:]/g, '')
 const local = d => compact(iso(d)) + 'T' + [d.getHours(), d.getMinutes(), 0].map(n => String(n).padStart(2, '0')).join('')
 const utc = d => compact(d.toISOString().slice(0, 19)) + 'Z'
+
+export const withLogin = link => 'https://accounts.google.com/ServiceLogin?service=cl&continue=' + encodeURIComponent(link)
 
 export function googleLink (e, { today = iso(new Date()), zone = Intl.DateTimeFormat().resolvedOptions().timeZone } = {}) {
   const weekly = !!e.days?.length

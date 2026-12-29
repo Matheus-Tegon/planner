@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { googleLink } from '../src/lib/gcal.js'
+import { googleLink, withLogin } from '../src/lib/gcal.js'
 import { fromRequest } from '../src/lib/events.js'
 
 const o = { today: '2026-12-29', zone: 'America/Sao_Paulo' }
@@ -29,4 +29,8 @@ test('Google Agenda: semana sim, semana não', () => {
 test('Google Agenda: igual ao lembrete criado no planner', () => {
   const e = fromRequest({ summary: 'Ler', startTime: '2027-01-04T21:00:00', endTime: '2027-01-04T21:20:00', recurrenceData: ['RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270401T025959Z'] }, 'a')
   assert.equal(q(e).recur, 'RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270401T025900Z')
+})
+test('Google Agenda: o login devolve para o mesmo evento', () => {
+  const link = googleLink({ t: 'Café & pão', day: '2027-01-04', time: '08:00', dur: 30, days: [0] }, o)
+  const u = new URL(withLogin(link)); assert.equal(u.hostname, 'accounts.google.com'); assert.equal(u.searchParams.get('continue'), link)
 })

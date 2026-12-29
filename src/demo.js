@@ -5,6 +5,8 @@ import { iso, monday } from './lib/dates.js'
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 export function seed () {
+  addEventListener('error', e => console.log('MEDIDA erro ' + (e.message || e.target?.src || e.target?.href) + ' ' + (e.filename || '') + ':' + e.lineno), true)
+  addEventListener('unhandledrejection', e => console.log('MEDIDA erro promessa ' + (e.reason?.message || e.reason) + ' ' + String(e.reason?.stack || '').slice(0, 300)))
   const t = iso(new Date()); const w = monday(t)
   localStorage.setItem('started', '1')
   Object.assign(state.prefs, { on: true })
