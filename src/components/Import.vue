@@ -207,7 +207,7 @@ async function undo () { const n = await undoImport(); last.value = null; step.v
 .sum { display: grid; }
 .sum b { font-size: 34px; line-height: 1.15; }
 .sum span { color: var(--soft); }
-.rw small, .ck2 small { display: block; color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1.35; }
+.ck2 small { display: block; color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1.35; }
 .ck2 { display: flex; align-items: center; gap: 12px; font-size: 16px; }
 .ck2 > span { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
 .ck2 > b { white-space: nowrap; }

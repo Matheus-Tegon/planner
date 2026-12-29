@@ -36,5 +36,6 @@ Quando a parte nativa muda, registre antes de lançar: `npm run nativo -- 1.2.0`
 - `npm run dev`: abre no navegador. `npm test`: testa avisos, atualização e importação.
 - `src/planner.js`: telas. `src/lib/plan.js`: quando avisar. `src/lib/release.js`: que atualização oferecer. `src/lib/store.js`: dados. `src/lib/areas.js`: nomes padrão das áreas.
 - Em **Actions > Gerar arquivos da release > Run workflow** dá para compilar sem publicar.
+- Google Agenda: `src/lib/gcal.js` só monta um link. Não há login, chave nem API.
 - Importar extrato: `src/lib/statement.js` lê, reconhece as colunas e compara com o que já existe; `src/lib/importer.js` abre o arquivo; `src/components/Import.vue` é a tela. Banco com formato diferente: acrescente um exemplo fictício em `tests/statement.test.js` e ajuste `NAMES`.
 - Arquivo de atualização (junta sem duplicar): formato em `src/lib/combine.js`. Use sempre o mesmo id para o mesmo lançamento.

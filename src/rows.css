@@ -17,3 +17,4 @@
 .shb .file { position: relative; cursor: pointer; }
 .shb .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; }
 .shb .note { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.45; }
+.shb .rw small { display: block; color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1.35; }

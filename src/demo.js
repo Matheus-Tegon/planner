@@ -53,5 +53,8 @@ export async function tour () {
   console.log('MEDIDA ajustes ' + JSON.stringify({ andou: s.scrollLeft, caixa: s.clientWidth, conteudo: s.scrollWidth, hora: [...s.querySelectorAll('input[type=time]')].map(e => e.offsetWidth) }))
   s.scrollTop = 9999; await shot('ajustes-fim')
   tap('.settings [aria-label=Fechar]'); await wait(600); tap('#bar [data-tab=agenda]'); await wait(400); tap('#bar [data-tab=agenda]'); await wait(400); tap('#main .li .mo'); await wait(600); tap('#mnD [data-mi="0"]'); await shot('lembrete')
+  // Abre o Google Agenda depois de gravar, sem toque de verdade: se funcionar aqui, funciona com o dedo
+  document.querySelector('#ag-h').value = '18:00'; document.querySelector('#ag-g').checked = true
+  tap('#agD [data-x=ok]'); await wait(3500); console.log('TELA google ' + measure()); await wait(1500)
   console.log('TELA FIM')
 }

@@ -1,5 +1,6 @@
 // Ponte entre o planner e o armazenamento do aparelho, com a mesma interface que ele já usava.
 import { fromRequest, toPlanner } from './events.js'
+import { googleLink } from './gcal.js'
 import { addEvent, clone, moveEvent, onChange, patchDoc, removeEvent, state } from './store.js'
 
 const newId = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
@@ -33,6 +34,8 @@ const reminders = {
     if (tool === 'delete_event') { await removeEvent(q.eventId); return { payload: {} } }
     throw { code: 'bad_request' }
   },
+  /** Endereço do Google Agenda para um lembrete salvo (id) ou para um que está sendo criado (pedido). */
+  google (x) { const e = typeof x === 'string' ? state.events.find(e => e.id === x) : fromRequest(x, ''); return e ? googleLink(e) : null },
   invalidate: async () => {}
 }
 
