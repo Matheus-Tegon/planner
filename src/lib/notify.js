@@ -11,21 +11,31 @@ export const permission = async () => native() ? (await LocalNotifications.check
 export const askPermission = async () => native() ? (await LocalNotifications.requestPermissions()).display : 'unsupported'
 export const upcoming = () => planNotifications({ docs: state.docs, events: state.events, prefs: state.prefs, now: new Date() })
 
-let running = Promise.resolve(); let timer
-/** Refaz todos os avisos agendados. Chamado ao abrir o app e depois de cada mudança. */
+const TEST_ID = 999
+const toNotice = n => ({ id: n.id, title: n.title, body: n.body, ...sound, schedule: { at: n.at, allowWhileIdle: true }, extra: { url: n.url, day: n.day } })
+
+let running = Promise.resolve(); let timer = null
+/**
+ * Refaz todos os avisos agendados. Chamado ao abrir o app e depois de cada mudança.
+ * Primeiro agenda (o mesmo id substitui o antigo) e só depois apaga as sobras: se o
+ * celular pausar o app no meio, nenhum aviso se perde.
+ */
 export function reschedule () {
+  clearTimeout(timer); timer = null
   running = running.then(async () => {
     if (!native()) return
+    const list = state.prefs.on && (await permission()) === 'granted' ? upcoming() : []
+    if (list.length) await LocalNotifications.schedule({ notifications: list.map(toNotice) })
+    const keep = new Set([TEST_ID, ...list.map(n => n.id)])
     const { notifications } = await LocalNotifications.getPending()
-    if (notifications.length) await LocalNotifications.cancel({ notifications: notifications.map(n => ({ id: n.id })) })
-    if (!state.prefs.on || (await permission()) !== 'granted') return
-    const list = upcoming()
-    if (list.length) await LocalNotifications.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, ...sound, schedule: { at: n.at, allowWhileIdle: true }, extra: { url: n.url, day: n.day } })) })
+    const extra = notifications.filter(n => !keep.has(n.id)).map(n => ({ id: n.id }))
+    if (extra.length) await LocalNotifications.cancel({ notifications: extra })
   }).catch(e => console.error('Não consegui agendar os avisos', e))
   return running
 }
 export const rescheduleSoon = () => { clearTimeout(timer); timer = setTimeout(reschedule, 1200) }
-export const flushSchedule = () => { clearTimeout(timer); return reschedule() }
+/** Ao sair do app: só refaz se ficou alguma mudança esperando. */
+export const flushSchedule = () => timer === null ? running : reschedule()
 
-export const test = () => LocalNotifications.schedule({ notifications: [{ id: 999, title: 'Planner', body: 'Funcionou! É assim que os avisos vão chegar.', ...sound, schedule: { at: new Date(Date.now() + 10_000) }, extra: { url: '#dia' } }] })
+export const test = () => LocalNotifications.schedule({ notifications: [toNotice({ id: TEST_ID, title: 'Planner', body: 'Funcionou! É assim que os avisos vão chegar.', at: new Date(Date.now() + 10_000), url: '#dia' })] })
 export const onOpen = f => native() && LocalNotifications.addListener('localNotificationActionPerformed', a => f(a.notification.extra || {}))
