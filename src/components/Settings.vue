@@ -147,7 +147,7 @@ button.rw:active, .file:active { background: color-mix(in srgb, var(--ink) 8%, t
 .two-l b { overflow-wrap: anywhere; line-height: 1.3; }
 .two-l small { font-weight: 500; }
 .link { color: var(--en); }
-.rw input[type=time] { flex: none; width: 104px; min-height: 40px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); text-align: center; font-weight: 700; }
+.rw input[type=time] { flex: none; width: 128px; min-height: 40px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); text-align: center; font-weight: 700; }
 .sw { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 54px; min-height: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 16px; background: var(--line); transition: background-color .18s; }
 .sw::before { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: translate .18s; }
 .sw:checked { background: var(--en); }
