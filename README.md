@@ -24,7 +24,7 @@ A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova 
 Quando sai uma versão nova, o app avisa e se atualiza. Seus dados continuam lá.
 
 ## Não perca seus dados
-Eles ficam só no aparelho: **se apagar o app ou perder o celular, eles somem**. Em **Ajustes > Salvar cópia**, guarde uma cópia de vez em quando. É com ela que você passa para um celular novo.
+Eles ficam só no aparelho: **se apagar o app ou perder o celular, eles somem**. Em **Ajustes > Salvar cópia**, guarde uma cópia de vez em quando. É com ela que você passa para um celular novo. Abrir uma cópia troca tudo o que está no app pelo que está nela.
 
 ---
 Quer mexer no código ou lançar uma versão? Veja [DESENVOLVER.md](DESENVOLVER.md).

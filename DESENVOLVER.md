@@ -36,3 +36,4 @@ Quando a parte nativa muda, registre antes de lançar: `npm run nativo -- 1.2.0`
 - `npm run dev`: abre no navegador. `npm test`: testa avisos e atualização.
 - `src/planner.js`: telas. `src/lib/plan.js`: quando avisar. `src/lib/release.js`: que atualização oferecer. `src/lib/store.js`: dados. `src/lib/areas.js`: nomes padrão das áreas.
 - Em **Actions > Gerar arquivos da release > Run workflow** dá para compilar sem publicar.
+- Arquivo de atualização (junta sem duplicar): formato em `src/lib/combine.js`. Use sempre o mesmo id para o mesmo lançamento.

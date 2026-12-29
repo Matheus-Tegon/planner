@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
-import { backup, onChange, restore, setPrefs, state } from '../lib/store.js'
+import { applyUpdate, backup, onChange, previewUpdate, restore, setPrefs, state } from '../lib/store.js'
 import { askPermission, isIos, native, permission, test, upcoming } from '../lib/notify.js'
 import { iso } from '../lib/dates.js'
 import Areas from './Areas.vue'
@@ -50,7 +50,14 @@ async function exportCopy () {
     }
   } catch (e) { if (!/cancel/i.test(e?.message || '')) message.value = 'Não consegui salvar a cópia. Tente de novo.' }
 }
-async function pick (e) { const f = e.target.files[0]; e.target.value = ''; if (f) pending.value = { name: f.name, text: await f.text() } }
+async function pick (e) { const f = e.target.files[0]; e.target.value = ''; if (f) { message.value = ''; const text = await f.text(); pending.value = { name: f.name, text, sum: previewUpdate(text) } } }
+const money = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+const some = (n, one, many) => `${n} ${n === 1 ? one : many}`
+const nothing = s => !s.spends && !s.others && !s.changed
+async function confirmUpdate () {
+  try { await applyUpdate(pending.value.text); message.value = 'Pronto, seus dados foram atualizados.' } catch { message.value = 'Não consegui juntar os dados. Nada foi alterado.' }
+  pending.value = null
+}
 async function confirmRestore () {
   try { await restore(pending.value.text); location.reload() } catch (x) { message.value = x.message; pending.value = null }
 }
@@ -74,11 +81,24 @@ async function confirmRestore () {
     <Areas />
     <h3>Cópia dos dados</h3>
     <p class="s">Seus dados ficam só neste celular. Se apagar o app, eles somem. Salve uma cópia de vez em quando.</p>
-    <div v-if="pending" class="ask">
-      <p>Trocar tudo o que está no app por <b>{{ pending.name }}</b>?</p>
+    <div v-if="pending?.sum" class="ask">
+      <p v-if="nothing(pending.sum)">Tudo deste arquivo já está no app. Não há nada para juntar.</p>
+      <template v-else>
+        <p><b>Juntar aos seus dados?</b> Nada do que você já tem será apagado.</p>
+        <ul>
+          <li v-if="pending.sum.spends">{{ some(pending.sum.spends, 'lançamento novo', 'lançamentos novos') }}<span v-if="pending.sum.total" class="s">{{ money(pending.sum.total) }} em gastos</span></li>
+          <li v-if="pending.sum.others">{{ some(pending.sum.others, 'outro item novo', 'outros itens novos') }}</li>
+          <li v-if="pending.sum.changed">{{ some(pending.sum.changed, 'informação corrigida', 'informações corrigidas') }}</li>
+          <li v-if="pending.sum.kept">{{ some(pending.sum.kept, 'já existe e fica como está', 'já existem e ficam como estão') }}</li>
+        </ul>
+      </template>
+      <div class="two-b"><button class="b" @click="pending = null">{{ nothing(pending.sum) ? 'Fechar arquivo' : 'Cancelar' }}</button><button v-if="!nothing(pending.sum)" class="b k" @click="confirmUpdate">Juntar</button></div>
+    </div>
+    <div v-else-if="pending" class="ask">
+      <p>Trocar tudo o que está no app por <b>{{ pending.name }}</b>? O que você anotou depois dessa cópia será perdido.</p>
       <div class="two-b"><button class="b" @click="pending = null">Cancelar</button><button class="b k" @click="confirmRestore">Trocar dados</button></div>
     </div>
-    <div v-else class="two-b"><button class="b" @click="exportCopy">Salvar cópia</button><label class="b">Abrir cópia<input type="file" accept=".json,application/json" @change="pick"></label></div>
+    <div v-else class="two-b"><button class="b" @click="exportCopy">Salvar cópia</button><label class="b">Abrir arquivo<input type="file" accept=".json,application/json" @change="pick"></label></div>
     <p v-if="message" role="status">{{ message }}</p>
     <h3>Versão {{ VERSION }}</h3>
     <button v-if="canUpdate" class="b" :disabled="looking" @click="look">{{ looking ? 'Procurando…' : 'Procurar atualização' }}</button>

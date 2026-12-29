@@ -1,5 +1,6 @@
 // Tudo fica no aparelho. No iPhone usa o armazenamento do sistema; no navegador, o localStorage.
 import { Preferences } from '@capacitor/preferences'
+import { combine, parseUpdate } from './combine.js'
 
 export const DEFAULT_PREFS = { on: false, morning: '07:00', evening: '20:00' }
 export const state = { docs: {}, events: [], prefs: { ...DEFAULT_PREFS } }
@@ -38,7 +39,15 @@ export async function removeEvent (id) { state.events = state.events.filter(e =>
 export async function setPrefs (p) { Object.assign(state.prefs, p); await save('prefs'); emit() }
 
 export const backup = () => JSON.stringify({ app: 'planner-2027', version: 1, savedAt: new Date().toISOString(), docs: state.docs, events: state.events }, null, 1)
+/** Mostra o que um arquivo de atualização faria. Null se for outro tipo de arquivo. */
+export const previewUpdate = text => { const u = parseUpdate(text); return u && combine(state.docs, state.events, u).summary }
+export async function applyUpdate (text) {
+  const r = combine(state.docs, state.events, parseUpdate(text))
+  state.docs = r.docs; state.events = r.events
+  await save('docs', 'events'); emit()
+}
 export async function restore (text) {
+  if (parseUpdate(text)) throw new Error('Este arquivo é uma atualização. Entre no planner e abra por Ajustes.')
   let b
   try { b = JSON.parse(text) } catch { throw new Error('Este arquivo não é uma cópia do Planner.') }
   if (b?.app !== 'planner-2027' || !isObject(b.docs) || !Array.isArray(b.events)) throw new Error('Este arquivo não é uma cópia do Planner.')
