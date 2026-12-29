@@ -92,10 +92,22 @@ jobs:
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             MARKETING_VERSION="$APP_VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Desenhar o widget para conferência
+        if: github.event_name != 'release'
+        run: |
+          swiftc -parse-as-library -o /tmp/previa ios/App/PlannerWidget/DayModel.swift ios/App/PlannerWidget/WidgetFace.swift tools/previa-widget.swift
+          /tmp/previa /tmp/previa.png
+          echo "PREVIA_INICIO"; base64 -b 180 -i /tmp/previa.png; echo "PREVIA_FIM"
       - name: Empacotar
         run: |
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          APP=Payload/App.app
+          # Assinatura vazia só para declarar o espaço que app e widget dividem. Quem instala troca pela sua.
+          find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -exec codesign -f -s - {} \; 2>/dev/null || true
+          codesign -f -s - --entitlements ios/App/Compartilhado.entitlements "$APP/PlugIns/PlannerWidget.appex"
+          codesign -f -s - --entitlements ios/App/Compartilhado.entitlements "$APP"
+          codesign -d --entitlements - "$APP/PlugIns/PlannerWidget.appex" 2>&1 | grep -q group.br.tegon.planner2027
           zip -qry "Planner-$APP_VERSION.ipa" Payload
       - uses: actions/upload-artifact@v5
         with: { name: iphone, path: "Planner-*.ipa", if-no-files-found: error }

@@ -5,6 +5,7 @@ import { Share } from '@capacitor/share'
 import { applyUpdate, backup, onChange, previewUpdate, restore, setPrefs, state } from '../lib/store.js'
 import { askPermission, isIos, native, permission, test, upcoming } from '../lib/notify.js'
 import { iso } from '../lib/dates.js'
+import { widgetStatus } from '../lib/widget.js'
 import Areas from './Areas.vue'
 import { canUpdate, check, VERSION } from '../lib/updater.js'
 
@@ -79,6 +80,10 @@ async function confirmRestore () {
     </template>
     <h3>Suas áreas</h3>
     <Areas />
+    <template v-if="widgetStatus">
+      <h3>Widget</h3>
+      <p class="s">{{ widgetStatus === 'ok' ? 'Pronto para usar. Segure o dedo na Tela de Início, toque em Editar, Adicionar Widget e procure Planner.' : 'O programa usado para instalar o app não deixou o widget ler seus dados. O resto funciona normalmente.' }}</p>
+    </template>
     <h3>Cópia dos dados</h3>
     <p class="s">Seus dados ficam só neste celular. Se apagar o app, eles somem. Salve uma cópia de vez em quando.</p>
     <div v-if="pending?.sum" class="ask">

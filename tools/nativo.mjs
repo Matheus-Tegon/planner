@@ -3,6 +3,7 @@
 // Mudou plugin, ícone, permissão ou as pastas ios/ e android/: precisa reinstalar.
 //   node tools/nativo.mjs --check      confere (o GitHub roda isto)
 //   npm run nativo -- 1.2.0            registra que a 1.2.0 exige reinstalar
+//   npm run nativo -- --opcional       a parte nativa mudou, mas as telas ainda funcionam no app antigo
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -27,4 +28,7 @@ if (arg === '--check') {
 } else if (/^\d+\.\d+\.\d+$/.test(arg || '')) {
   writeFileSync(FILE, JSON.stringify({ min: arg, hash: fingerprint() }, null, 2) + '\n')
   console.log('Registrado: a partir da ' + arg + ' é preciso reinstalar o app uma vez.')
+} else if (arg === '--opcional') {
+  writeFileSync(FILE, JSON.stringify({ min: saved.min, hash: fingerprint() }, null, 2) + '\n')
+  console.log('Registrado: quem tem a ' + saved.min + ' ou mais nova continua se atualizando por dentro.')
 } else { console.error('Uso: npm run nativo -- 1.2.0'); process.exit(1) }

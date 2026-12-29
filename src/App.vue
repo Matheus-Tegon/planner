@@ -5,6 +5,7 @@ import { startPlanner, template } from './planner.js'
 import { host } from './lib/host.js'
 import { load, onChange, settled, state } from './lib/store.js'
 import { flushSchedule, onOpen, reschedule, rescheduleSoon } from './lib/notify.js'
+import { flushWidget, syncWidget, syncWidgetSoon } from './lib/widget.js'
 import { iso } from './lib/dates.js'
 import Settings from './components/Settings.vue'
 import Welcome from './components/Welcome.vue'
@@ -41,18 +42,18 @@ async function start () {
   engine = startPlanner(host)
   document.getElementById('cfg').addEventListener('click', () => { settings.value = true })
   if (pendingOpen) setTimeout(() => open(pendingOpen), 60)
-  onChange(rescheduleSoon)
-  reschedule()
+  onChange(() => { rescheduleSoon(); syncWidgetSoon() })
+  reschedule(); syncWidget()
 }
 
 onMounted(async () => {
   planner.value.innerHTML = template
   onOpen(open)
   Phone.addListener('appStateChange', ({ isActive }) => {
-    if (!isActive) return setTimeout(flushSchedule, 80)
+    if (!isActive) return setTimeout(() => { flushSchedule(); flushWidget() }, 80)
     // Virou o dia com o app aberto em segundo plano: recarrega para cair em hoje.
     if (iso(new Date()) !== opened) location.reload()
-    else { reschedule(); look() }
+    else { reschedule(); syncWidget(); look() }
   })
   Phone.addListener('backButton', back)
   await load()
