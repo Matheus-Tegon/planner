@@ -44,6 +44,7 @@ async function allow () {
         <div class="go"><button class="b k" @click="allow">Ativar avisos</button>
           <button class="b" @click="emit('done')">Agora não</button></div>
       </template>
+      <p class="mark">Feito por Tellaz</p>
     </div>
   </main>
 </template>
@@ -63,4 +64,5 @@ p { font-size: 17px; max-width: 40ch; }
 label { position: relative; }
 input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; }
 .error { color: var(--co); font-weight: 700; }
+.body .mark { padding: 0; }
 </style>

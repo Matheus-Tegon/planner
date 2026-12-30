@@ -135,6 +135,7 @@ async function confirmRestore () {
     <h3>Versão {{ VERSION }}</h3>
     <div v-if="canUpdate" class="grp"><button class="rw" :disabled="looking" @click="look"><Icon name="refresh" /><span>{{ looking ? 'Procurando…' : 'Procurar atualização' }}</span></button></div>
     <p v-if="upMessage" class="note" role="status">{{ upMessage }}</p>
+    <p class="mark">Feito por Tellaz</p>
   </Sheet>
 </template>
 

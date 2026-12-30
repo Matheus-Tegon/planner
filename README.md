@@ -20,6 +20,8 @@ Precisa do iOS 17.5 ou mais novo, de um computador e de uma conta Apple gratuita
 
 A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova sozinho com o computador ligado na mesma rede. Se vencer, instale de novo por cima, sem apagar o app.
 
+Feito por Tellaz.
+
 ## Tutorial
 Na primeira vez, um tutorial mostra onde fica cada coisa. Para ver de novo, abra **Ajustes**, vá em **Ajuda** e toque em **Reiniciar o tutorial**.
 

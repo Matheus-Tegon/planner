@@ -11,7 +11,7 @@ export const template = `<div id="wrap"><div id="book">
 <header id="head"><div id="num">27</div><div class="t"><h1 id="ttl">Planner 2027</h1><p class="s" id="sub">Abrindo o planner</p></div>
 <div class="nav"><button class="ib" id="prev" aria-label="Anterior">${icon('prev')}</button><button class="b" id="today">Hoje</button><button class="ib" id="next" aria-label="Próximo">${icon('next')}</button></div><button class="ib" id="cfg" aria-label="Ajustes">${icon('gear')}</button>
 <nav id="seg" aria-label="Partes desta seção"></nav></header>
-<div id="st" role="status"></div><main id="main"></main></div>
+<div id="st" role="status"></div><main id="main"></main><p class="mark">Feito por Tellaz</p></div>
 <nav id="tabs" aria-label="Páginas do planner"></nav></div>
 <nav id="bar" aria-label="Seções do planner"></nav>
 <dialog id="agD" aria-labelledby="agT"></dialog>
