@@ -2,6 +2,8 @@
 
 Um planner de papel dentro do celular: metas por trimestre, semana, dia, tarefas, hábitos e dinheiro. Grátis, sem conta e sem anúncio.
 
+![Três telas do app: o dia, a lista de desejos e o dinheiro guardado para um objetivo](docs/telas.png)
+
 **Seus dados são só seus.** Tudo o que você escreve fica no seu celular. Não existe servidor, e ninguém mais vê o que você anota, nem quem fez o app. Você começa com o planner vazio e dá nome às suas próprias áreas.
 
 O app só usa a internet para ver no GitHub se saiu versão nova e baixar a atualização. Se você tocar em **Adicionar ao Google Agenda**, ele abre a agenda da conta que já está no seu aparelho com aquele lembrete preenchido, e só vai para lá se você salvar. Se o backup do celular (Google ou iCloud) estiver ligado, ele pode guardar uma cópia na sua própria conta.
@@ -19,8 +21,6 @@ Precisa do iOS 17.5 ou mais novo, de um computador e de uma conta Apple gratuita
 3. No iPhone, ative o **Modo Desenvolvedor** em Ajustes, Privacidade e Segurança. Depois confie na sua conta em Ajustes, Geral, VPN e Gerenciamento de Dispositivo.
 
 A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova sozinho com o computador ligado na mesma rede. Se vencer, instale de novo por cima, sem apagar o app.
-
-Feito por Tellaz.
 
 ## Tutorial
 Na primeira vez, um tutorial mostra onde fica cada coisa. Para ver de novo, abra **Ajustes**, vá em **Ajuda** e toque em **Reiniciar o tutorial**.
@@ -58,3 +58,5 @@ Eles ficam só no aparelho: **se apagar o app ou perder o celular, eles somem**.
 
 ---
 Quer mexer no código ou lançar uma versão? Veja [DESENVOLVER.md](DESENVOLVER.md).
+
+Feito por Tellaz.
