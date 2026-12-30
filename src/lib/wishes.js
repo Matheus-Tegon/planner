@@ -12,7 +12,7 @@ export const WAIT = 30
 /**
  * items: [id, desejo] em aberto. free: quanto sobra no mês, ou null se a renda não foi preenchida.
  * O dinheiro é distribuído na ordem da lista: primeiro o que precisa agora, por último o que só quer.
- * Um "eu quero" ainda no prazo de espera não disputa esse dinheiro.
+ * Um "eu quero" ainda no prazo de espera não disputa esse dinheiro, nem o que já tem dinheiro sendo juntado (jar).
  */
 export function planWishes (items, { free = null, today }) {
   const out = { a: [], b: [], c: [] }; const total = { a: 0, b: 0, c: 0, all: 0 }; let left = free
@@ -25,7 +25,7 @@ export function planWishes (items, { free = null, today }) {
   for (const lv of 'abc') {
     out[lv].sort((x, y) => (x.by || '9999').localeCompare(y.by || '9999') || (x.o || 0) - (y.o || 0))
     for (const x of out[lv]) {
-      if (left === null || !(x.v > 0) || x.when === 'wait') continue
+      if (left === null || !(x.v > 0) || x.when === 'wait' || x.jar) continue
       x.fits = x.v <= left + 0.001
       if (x.fits) left -= x.v
     }

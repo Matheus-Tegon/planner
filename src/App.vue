@@ -3,7 +3,7 @@ import { nextTick, onMounted, ref } from 'vue'
 import { App as Phone } from '@capacitor/app'
 import { startPlanner, template } from './planner.js'
 import { host } from './lib/host.js'
-import { load, onChange, settled, state } from './lib/store.js'
+import { load, onChange, setPrefs, settled, state } from './lib/store.js'
 import { flushSchedule, onOpen, reschedule, rescheduleSoon } from './lib/notify.js'
 import { flushWidget, syncWidget, syncWidgetSoon } from './lib/widget.js'
 import { iso } from './lib/dates.js'
@@ -11,20 +11,27 @@ import Settings from './components/Settings.vue'
 import Welcome from './components/Welcome.vue'
 import Update from './components/Update.vue'
 import Import from './components/Import.vue'
+import Tour from './components/Tour.vue'
 import { check, markHealthy } from './lib/updater.js'
 
 const planner = ref(null)
 const welcome = ref(false)
 const settings = ref(false)
 const importing = ref(false)
+const tour = ref(false)
 const opened = iso(new Date())
 const update = ref(null)
-let engine, pendingOpen
+let engine, pendingOpen, backToPlace
 
-const look = () => check().then(u => { if (u && !settings.value && !importing.value) update.value = u }).catch(() => {}) // sem internet: tenta na próxima abertura
+const look = () => check().then(u => { if (u && !settings.value && !importing.value && !tour.value) update.value = u }).catch(() => {}) // sem internet: tenta na próxima abertura
 const showUpdate = u => { settings.value = false; update.value = u }
 /** Grava o que estiver sendo digitado antes de trocar de versão. */
 async function prepare () { engine?.save(); await new Promise(resolve => setTimeout(resolve, 150)); await settled() }
+/** Tutorial: abre sozinho na primeira vez. "tutorial: false" fica gravado no aparelho quando a pessoa termina ou pula. */
+function startTour () { settings.value = false; backToPlace = null; tour.value = true }
+function showPage (v, z) { backToPlace ||= engine.mark(); engine.show(v, z) }
+async function restartTour () { await setPrefs({ tutorial: true }); startTour() }
+async function endTour () { tour.value = false; await setPrefs({ tutorial: false }); await nextTick(); backToPlace?.(); look() }
 async function startImport () { await prepare(); settings.value = false; importing.value = true }
 function back ({ canGoBack }) {
   const open = document.querySelector('dialog[open]')
@@ -34,7 +41,7 @@ function back ({ canGoBack }) {
 
 function open ({ url = '#dia', day }) {
   if (!engine) { pendingOpen = { url, day }; return }
-  settings.value = importing.value = false
+  settings.value = importing.value = tour.value = false
   if (url === '#dia' && day) engine.openDay(day)
   else engine.go(url.slice(1))
 }
@@ -45,7 +52,8 @@ async function start () {
   engine = startPlanner(host)
   document.getElementById('cfg').addEventListener('click', () => { settings.value = true })
   planner.value.addEventListener('click', e => { if (e.target.closest('[data-importar]')) startImport() })
-  if (pendingOpen) setTimeout(() => open(pendingOpen), 60)
+  if (pendingOpen) setTimeout(() => open(pendingOpen), 60) // veio de um aviso: o tutorial fica para a próxima
+  else if (state.prefs.tutorial !== false) startTour()
   onChange(() => { rescheduleSoon(); syncWidgetSoon() })
   reschedule(); syncWidget()
 }
@@ -73,7 +81,8 @@ const begin = () => { localStorage.setItem('started', '1'); start() }
 <template>
   <div ref="planner" v-show="!welcome"></div>
   <Welcome v-if="welcome" @done="begin" />
-  <Settings v-if="settings" @close="settings = false" @update="showUpdate" @importar="startImport" />
+  <Settings v-if="settings" @close="settings = false" @update="showUpdate" @importar="startImport" @tutorial="restartTour" />
   <Import v-if="importing" @close="importing = false" @month="m => engine.openMonth(m)" />
+  <Tour v-if="tour" :show="showPage" @done="endTour" />
   <Update v-if="update" :update="update" :prepare="prepare" @close="update = null" />
 </template>

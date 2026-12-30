@@ -36,6 +36,8 @@ Quando a parte nativa muda, registre antes de lançar: `npm run nativo -- 1.2.0`
 - `npm run dev`: abre no navegador. `npm test`: testa avisos, atualização e importação.
 - `src/planner.js`: telas. `src/lib/plan.js`: quando avisar. `src/lib/release.js`: que atualização oferecer. `src/lib/store.js`: dados. `src/lib/areas.js`: nomes padrão das áreas.
 - Em **Actions > Gerar arquivos da release > Run workflow** dá para compilar sem publicar.
+- Tutorial: passos em `src/lib/tour.js`, tela em `src/components/Tour.vue`. A preferência `tutorial` vira `false` quando a pessoa termina ou pula. Ao mudar um botão que o tutorial destaca, confira o seletor do passo.
+- Juntar dinheiro: a conta está em `src/lib/jars.js`. Os objetivos ficam em `c-juntar` e cada depósito é um lançamento `g` com `j` apontando para o objetivo. O que não tem objetivo vai para a reserva.
 - Lista de desejos: `src/lib/wishes.js` decide a ordem, os prazos e o que cabe no mês. Os itens ficam em `c-desejos`, no campo `w`.
 - Google Agenda: `src/lib/gcal.js` só monta um link. Não há login, chave nem API.
 - Importar extrato: `src/lib/statement.js` lê, reconhece as colunas e compara com o que já existe; `src/lib/importer.js` abre o arquivo; `src/components/Import.vue` é a tela. Banco com formato diferente: acrescente um exemplo fictício em `tests/statement.test.js` e ajuste `NAMES`.

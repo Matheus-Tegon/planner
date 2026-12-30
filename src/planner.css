@@ -120,3 +120,9 @@ h2 input.cn{border:0;border-bottom:1.5px dashed transparent;background:none;padd
 .lvs{display:grid;gap:8px;margin:16px 0}.lvs button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);text-align:left}
 .lvs span{display:grid;line-height:1.3}.lvs i{flex:none;width:20px;height:20px;border:2px solid var(--soft);border-radius:50%}.lvs [aria-checked=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}.lvs [aria-checked=true] i{border:6px solid var(--c)}
 .err{color:var(--co);font-weight:700;margin-top:10px}.err:empty{display:none}
+/* juntar */
+.jc{display:grid;gap:10px;padding:14px 0 16px;border-bottom:1px solid var(--grid)}.jc:first-child{padding-top:0}.full>.jc:last-child{border:0;padding-bottom:0}.jc>.b{justify-self:start;min-height:44px}
+.jt{display:grid;gap:6px;width:100%;min-width:0;border:0;padding:0;background:none;text-align:left}.jt>span{display:flex;align-items:center;gap:10px}.jt>span b:first-child{flex:1;min-width:0;overflow-wrap:anywhere;font-size:18px;line-height:1.3}.jt>span b:last-child{color:var(--c)}.jt .ic{width:18px;height:18px;color:var(--en)}
+.jt small{line-height:1.4}.jt .late,.jp .late,.s.late{color:var(--co);font-weight:700}.jt .yes,.jp .yes{color:var(--en);font-weight:700}
+.jp{display:grid;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--fill)}.jp small{font-size:15px;color:var(--ink)}
+.full>.s.late{margin-top:12px}

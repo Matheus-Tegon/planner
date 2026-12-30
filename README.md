@@ -20,6 +20,9 @@ Precisa do iOS 17.5 ou mais novo, de um computador e de uma conta Apple gratuita
 
 A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova sozinho com o computador ligado na mesma rede. Se vencer, instale de novo por cima, sem apagar o app.
 
+## Tutorial
+Na primeira vez, um tutorial mostra onde fica cada coisa. Para ver de novo, abra **Ajustes**, vá em **Ajuda** e toque em **Reiniciar o tutorial**.
+
 ## Lembretes
 Toque no sino ou nas opções de um item e escolha **Criar lembrete**. Quem avisa é o próprio celular. Se quiser o mesmo lembrete no Google, ligue **Adicionar ao Google Agenda** ao criar, ou abra o lembrete depois e use o botão. É uma cópia: o que você mudar no planner não muda lá, e os dois podem avisar.
 
@@ -30,6 +33,13 @@ Em **Tarefas**, abra a aba **Desejos** e anote o que falta e o que seria bom ter
 - **Eu quero:** seria bom ter. Ganha 30 dias para você pensar.
 
 Com o preço preenchido, o planner mostra o que cabe no dinheiro que sobra no mês, começando pelo que você precisa agora. Ao marcar como comprado, o gasto entra sozinho em Dinheiro.
+
+## Juntar dinheiro
+Em **Dinheiro**, abra a aba **Juntar** e crie um objetivo, como uma viagem. Diga quanto precisa e quanto já tem.
+- **Com data:** o planner calcula quanto guardar por mês.
+- **Sem data:** diga quanto quer guardar por mês, ou só vá guardando, e ele mostra quando você chega lá.
+
+O que você guarda sai do que está livre no mês. Quando usar o dinheiro, ele não conta de novo como gasto. Um item da lista de desejos também pode virar objetivo.
 
 ## Importar gastos do banco
 Em **Dinheiro**, toque em **Importar extrato** e escolha o arquivo do banco, da fatura do cartão ou uma planilha sua. Vale CSV, Excel (`.xlsx`) e OFX. O arquivo é lido no próprio aparelho e não é enviado a ninguém.

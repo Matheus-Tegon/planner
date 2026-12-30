@@ -11,7 +11,7 @@ import Icon from './Icon.vue'
 import Areas from './Areas.vue'
 import { canUpdate, check, VERSION } from '../lib/updater.js'
 
-const emit = defineEmits(['close', 'update', 'importar'])
+const emit = defineEmits(['close', 'update', 'importar', 'tutorial'])
 const looking = ref(false)
 const upMessage = ref('')
 async function look () {
@@ -128,6 +128,9 @@ async function confirmRestore () {
     </div>
     <p v-if="dataMessage" class="note" role="status">{{ dataMessage }}</p>
     <p class="note">Ficam só neste celular. Se apagar o app, eles somem. Salve uma cópia de vez em quando.</p>
+
+    <h3>Ajuda</h3>
+    <div class="grp"><button class="rw" @click="emit('tutorial')"><Icon name="help" /><span>Reiniciar o tutorial</span></button></div>
 
     <h3>Versão {{ VERSION }}</h3>
     <div v-if="canUpdate" class="grp"><button class="rw" :disabled="looking" @click="look"><Icon name="refresh" /><span>{{ looking ? 'Procurando…' : 'Procurar atualização' }}</span></button></div>
