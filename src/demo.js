@@ -39,31 +39,13 @@ const shot = async name => { await wait(900); console.log(`TELA ${name} ${measur
 export async function tour () {
   await wait(3000)
   const tap = s => { const e = typeof s === 'string' ? document.querySelector(s) : s; if (!e) console.log('FALTA ' + s); e?.click() }
-  await shot('abertura'); await wait(20000)
+  for (let i = 0; i < 90 && frames < 400; i++) await wait(1000)
   const go = '.tour .go2 .b.k'
   await shot('tutorial-a'); for (const n of ['b', 'c', 'd', 'e', 'f', 'g']) { tap(go); if (n === 'b' || n === 'd' || n === 'g') await shot('tutorial-' + n); else await wait(900) }
   tap('.tour .bar1 button'); await wait(900)
-  await shot('dia'); tap('#seg [data-seg=semana]'); await shot('semana'); tap('#seg [data-seg=mes]'); await shot('mes')
-  tap('#bar [data-tab=tarefas]'); await shot('tarefas'); tap('.tk .mo'); await shot('opcoes'); tap('#mnD [data-x=fim]'); await wait(500)
+  tap('#bar [data-tab=tarefas]'); await wait(800)
   tap('#seg [data-seg=desejos]'); await shot('desejos'); tap('[data-act=wish]'); await shot('desejo-novo'); tap('#mnD [data-x=fim]'); await wait(600); tap('[data-wb=a]'); await shot('comprei'); document.querySelector('#txf .b.k').click(); await shot('comprado')
-  tap('#bar [data-tab=metas]'); await shot('metas'); tap('.kt'); await shot('meta'); tap('#mnD [data-x=fim]'); await wait(500)
-  tap('#bar [data-tab=habitos]'); await shot('habitos'); tap('#bar [data-tab=financas]'); await shot('dinheiro')
+  tap('#bar [data-tab=financas]'); await wait(800)
   tap('#seg [data-z=juntar]'); await shot('juntar'); tap('[data-act=jar]'); await shot('objetivo'); tap('#mnD [data-x=fim]'); await wait(600); tap('[data-jd]'); await shot('guardar'); tap('#jf .b.k'); await shot('guardado'); tap('#seg [data-z=gastos]'); await wait(500)
-  tap('[data-act=lancar]'); await shot('lancar'); tap('#mnD [data-x=fim]'); await wait(500)
-  const give = (name, data) => { const d = new DataTransfer(); d.items.add(new File([data], name)); const i = document.querySelector('.imp input[type=file]'); i.files = d.files; i.dispatchEvent(new Event('change')) }
-  const read = async name => { await wait(1500); const b = document.querySelector('.imp .shb'); b.scrollLeft = 60; console.log(`IMPORTAR ${name} ` + JSON.stringify({ soma: document.querySelector('.imp .sum')?.innerText, botao: document.querySelector('.imp .shf')?.innerText, erro: document.querySelector('.imp .strong')?.innerText, andou: b.scrollLeft })) }
-  tap('[data-importar]'); await shot('importar')
-  give('conta.csv', Uint8Array.from('Data Lançamento;Histórico;Descrição;Valor;Saldo\r\n01/12/2026;Compra no débito;Farmácia Exemplo;-1.234,56;10,00\r\n02/11/2026;Pix enviado;Fulano de Tal;-80,00;10,00\r\n', c => c.charCodeAt(0))); await read('csv'); await shot('conferir')
-  tap([...document.querySelectorAll('.imp .rw')].find(e => /outro arquivo/.test(e.textContent))); await wait(300)
-  give('planilha.xlsx', await (await fetch((await import('../tests/arquivos/planilha.xlsx?url')).default)).arrayBuffer()); await read('excel')
-  tap('.imp .shf .b'); await shot('importado'); tap('.imp .shf .b'); await shot('gastos'); await wait(300)
-  tap('#cfg'); await shot('ajustes')
-  const s = document.querySelector('.settings .shb'); s.scrollLeft = 60
-  console.log('MEDIDA ajustes ' + JSON.stringify({ andou: s.scrollLeft, caixa: s.clientWidth, conteudo: s.scrollWidth, hora: [...s.querySelectorAll('input[type=time]')].map(e => e.offsetWidth) }))
-  s.scrollTop = 9999; await shot('ajustes-fim')
-  tap('.settings [aria-label=Fechar]'); await wait(600); tap('#bar [data-tab=agenda]'); await wait(400); tap('#bar [data-tab=agenda]'); await wait(400); tap('#main .li .mo'); await wait(600); tap('#mnD [data-mi="0"]'); await shot('lembrete')
-  // Abre o Google Agenda depois de gravar, sem toque de verdade: se funcionar aqui, funciona com o dedo
-  document.querySelector('#ag-h').value = '18:00'; document.querySelector('#ag-g').checked = true
-  tap('#agD [data-x=ok]'); await wait(3500); console.log('TELA google ' + measure()); await wait(1500)
   console.log('TELA FIM')
 }
