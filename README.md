@@ -23,6 +23,14 @@ A Apple faz o app vencer a cada 7 dias em contas gratuitas. O Sideloadly renova 
 ## Lembretes
 Toque no sino ou nas opções de um item e escolha **Criar lembrete**. Quem avisa é o próprio celular. Se quiser o mesmo lembrete no Google, ligue **Adicionar ao Google Agenda** ao criar, ou abra o lembrete depois e use o botão. É uma cópia: o que você mudar no planner não muda lá, e os dois podem avisar.
 
+## Lista de desejos
+Em **Tarefas**, abra a aba **Desejos** e anote o que falta e o que seria bom ter. Cada item fica em um de três grupos:
+- **Preciso agora:** o que você tinha quebrou ou acabou.
+- **Preciso, mas dá para esperar:** o que você tem ainda serve.
+- **Eu quero:** seria bom ter. Ganha 30 dias para você pensar.
+
+Com o preço preenchido, o planner mostra o que cabe no dinheiro que sobra no mês, começando pelo que você precisa agora. Ao marcar como comprado, o gasto entra sozinho em Dinheiro.
+
 ## Importar gastos do banco
 Em **Dinheiro**, toque em **Importar extrato** e escolha o arquivo do banco, da fatura do cartão ou uma planilha sua. Vale CSV, Excel (`.xlsx`) e OFX. O arquivo é lido no próprio aparelho e não é enviado a ninguém.
 

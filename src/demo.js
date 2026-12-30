@@ -15,6 +15,7 @@ export function seed () {
     cfg: { habits: { a: { n: 'Ler 20 minutos', g: 'en', f: 5, q: 'Antes de dormir', o: 1 }, b: { n: 'Beber 2 litros de água', g: 'co', f: 7, o: 2 }, c: { n: 'Caminhar', g: 'ma', f: 3, o: 3 } }, fixas: { a: { n: 'Internet', v: 99.9, dia: 10, c: 'contas' } }, renda: 3000 },
     ['w-' + w]: { g: { en: { a: { t: 'Terminar o módulo 2 do curso', o: 1 } }, co: { a: { t: 'Planejar as refeições', o: 1 } } } },
     ['d-' + t]: { p3: { 1: { t: 'Entregar o relatório' } }, t: { a: { t: 'Pagar a conta de luz', o: 1 }, b: { t: 'Uma tarefa de nome bem comprido para ver como o texto quebra na linha', o: 2 } }, hb: { a: 1 } },
+    'c-desejos': { w: { a: { n: 'Mouse', lv: 'a', v: 120, why: 'O meu quebrou', c: 'compras', o: 1 }, b: { n: 'Roupas novas', lv: 'b', v: 350, why: 'As que tenho ainda servem', by: '2027-02-28', c: 'compras', o: 2 }, c: { n: 'Fone sem fio', lv: 'c', v: 400, by: '2027-01-29', c: 'lazer', o: 3 } } },
     q1: { frase: 'Construir a base', g: { en: { res: 'Terminar o curso', kr: { a: { n: 'Livros lidos', a: 2, m: 6, u: 'livros', o: 1 } } } } },
     ['f-' + t.slice(0, 7)]: { tx: { a: { k: 'd', v: 45.9, n: 'Farmácia', c: 'saude', p: 'Pix', dt: t, o: 1 } } }
   }
@@ -40,6 +41,7 @@ export async function tour () {
   await shot('abertura'); await wait(20000)
   await shot('dia'); tap('#seg [data-seg=semana]'); await shot('semana'); tap('#seg [data-seg=mes]'); await shot('mes')
   tap('#bar [data-tab=tarefas]'); await shot('tarefas'); tap('.tk .mo'); await shot('opcoes'); tap('#mnD [data-x=fim]'); await wait(500)
+  tap('#seg [data-seg=desejos]'); await shot('desejos'); tap('[data-act=wish]'); await shot('desejo-novo'); tap('#mnD [data-x=fim]'); await wait(600); tap('[data-wb=a]'); await shot('comprei'); document.querySelector('#txf .b.k').click(); await shot('comprado')
   tap('#bar [data-tab=metas]'); await shot('metas'); tap('.kt'); await shot('meta'); tap('#mnD [data-x=fim]'); await wait(500)
   tap('#bar [data-tab=habitos]'); await shot('habitos'); tap('#bar [data-tab=financas]'); await shot('dinheiro')
   tap('[data-act=lancar]'); await shot('lancar'); tap('#mnD [data-x=fim]'); await wait(500)

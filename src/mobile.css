@@ -185,6 +185,10 @@
   .ct { grid-template-columns: minmax(0, 1fr) 72px 96px; min-height: 48px; }
   .mm { grid-template-columns: 34px minmax(20px, 1fr) 76px 76px; font-size: 15px; min-height: 36px; }
 
+  /* desejos */
+  .wl { display: block; }
+  .full:has(> .wgo) { padding-block: 8px; }
+
   /* listas */
   .cl { position: relative; grid-template-columns: minmax(0, 1fr) 44px; gap: 0 8px; padding: 6px 0; }
   .cl.hd { display: none; }
